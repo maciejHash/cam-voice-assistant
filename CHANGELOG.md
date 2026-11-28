@@ -17,3 +17,5 @@ All notable changes to this project are documented in this file.
 - camera_in with tests.
 
 - probe tool for the stage 1 check.
+
+- Architecture diagram.
