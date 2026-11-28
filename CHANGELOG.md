@@ -15,3 +15,5 @@ All notable changes to this project are documented in this file.
 - go2rtc example config and docker-compose.
 
 - camera_in with tests.
+
+- probe tool for the stage 1 check.
