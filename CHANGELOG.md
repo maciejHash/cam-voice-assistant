@@ -13,3 +13,5 @@ All notable changes to this project are documented in this file.
 - Camera setup guide and first RP-PCT12M results.
 
 - go2rtc example config and docker-compose.
+
+- camera_in with tests.
