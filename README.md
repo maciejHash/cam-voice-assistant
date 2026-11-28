@@ -19,9 +19,13 @@
 
 ## Testowany sprzęt
 
-| Kamera            | Oprogramowanie układowe | Tor audio do głośnika | Uwagi |
-| ----------------- | ----------------------- | --------------------- | ----- |
-| Reolink RP-PCT12M |                         | jeszcze nietestowany  |       |
+| Kamera            | Oprogramowanie układowe | Tor audio do głośnika | Uwagi           |
+| ----------------- | ----------------------- | --------------------- | --------------- |
+| Reolink RP-PCT12M | v3.2.0                  | jeszcze nietestowany  | sub: h264 + aac |
+
+## Jak to działa
+
+Zobacz [docs/architecture.md](docs/architecture.md).
 
 ## Licencja
 
@@ -50,6 +54,10 @@ camera's microphone, looks at the video stream and answers through the camera's 
 | Camera            | Firmware | Speaker path   | Notes           |
 | ----------------- | -------- | -------------- | --------------- |
 | Reolink RP-PCT12M | v3.2.0   | not tested yet | sub: h264 + aac |
+
+## How it works
+
+See [docs/architecture.md](docs/architecture.md) for the data flow.
 
 ## License
 
