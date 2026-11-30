@@ -1,6 +1,6 @@
-"""Test zamykający etap 1: zapisuje próbkę dźwięku i jedną klatkę z kamery.
+"""Save an audio sample and one video frame from the camera.
 
-Użycie: uv run python -m assistant.probe rtsp://127.0.0.1:8554/pokoj
+Usage: uv run python -m assistant.probe rtsp://127.0.0.1:8554/pokoj
 """
 
 import argparse
@@ -12,7 +12,7 @@ from assistant.camera_in import RTSP_INPUT, jpeg_frames, pcm_chunks
 
 
 async def probe(url: str, seconds: float = 5.0, input_args=RTSP_INPUT) -> tuple[float, int]:
-    """Zapisuje probe.wav i probe.jpg; zwraca (sekundy dźwięku, rozmiar klatki w bajtach)."""
+    """Write probe.wav and probe.jpg and return the audio duration and JPEG byte count."""
     chunks = []
     async with aclosing(pcm_chunks(url, input_args=input_args, retry=False)) as audio:
         async for chunk in audio:
@@ -32,15 +32,26 @@ async def probe(url: str, seconds: float = 5.0, input_args=RTSP_INPUT) -> tuple[
     return len(chunks) * 0.08, len(jpeg)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Próbka dźwięku i obrazu z kamery.")
-    parser.add_argument("url", help="np. rtsp://127.0.0.1:8554/pokoj")
+def add_probe_arguments(parser: argparse.ArgumentParser) -> None:
+    """Add the probe arguments shared by both CLI entry points."""
+    parser.add_argument("url", help="e.g. rtsp://127.0.0.1:8554/pokoj")
     parser.add_argument("--seconds", type=float, default=5.0)
-    args = parser.parse_args()
-    audio_s, jpeg_bytes = asyncio.run(probe(args.url, args.seconds))
+
+
+def run_probe(url: str, seconds: float) -> None:
+    """Run the probe and report the result on the command line."""
+    audio_s, jpeg_bytes = asyncio.run(probe(url, seconds))
     print(f"probe.wav: {audio_s:.1f} s, probe.jpg: {jpeg_bytes} B")
-    if audio_s < args.seconds or jpeg_bytes == 0:
-        raise SystemExit("Brak dźwięku albo obrazu - sprawdź kamerę i go2rtc.")
+    if audio_s < seconds or jpeg_bytes == 0:
+        raise SystemExit("Audio or video is missing. Check the camera and go2rtc.")
+
+
+def main() -> None:
+    """Run the standalone probe CLI."""
+    parser = argparse.ArgumentParser(description="Capture a sample of camera audio and video.")
+    add_probe_arguments(parser)
+    args = parser.parse_args()
+    run_probe(args.url, args.seconds)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ vault/
 recordings/
 probe.wav
 probe.jpg
+AGENTS.md
 
 # --- Python runtime, tools, and build artifacts ---
 __pycache__/
