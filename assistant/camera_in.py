@@ -1,20 +1,20 @@
-"""Odbiór dźwięku i klatek z kamery (przez go2rtc) za pomocą ffmpeg."""
+"""Read camera audio and video frames with ffmpeg through go2rtc."""
 
 import asyncio
 
-RTSP_INPUT = ("-rtsp_transport", "tcp")  # opcje wejścia dla strumienia RTSP
+RTSP_INPUT = ("-rtsp_transport", "tcp")  # Input options for RTSP streams
 
 
 def pcm_chunk_size(ms: int = 80, rate: int = 16000) -> int:
-    """Liczba bajtów PCM 16-bit mono w kawałku o długości `ms`."""
+    """Return the byte count for `ms` milliseconds of 16-bit mono PCM."""
     return rate * 2 * ms // 1000
 
 
 def split_jpegs(buf: bytes) -> tuple[list[bytes], bytes]:
-    """Dzieli bufor na kompletne pliki JPEG; zwraca (klatki, niedokończona reszta)."""
+    """Split the buffer into complete JPEG frames and the incomplete remainder."""
     frames = []
-    while (end := buf.find(b"\xff\xd9")) != -1:  # znacznik końca JPEG
-        start = buf.find(b"\xff\xd8")  # znacznik początku JPEG
+    while (end := buf.find(b"\xff\xd9")) != -1:  # JPEG end marker
+        start = buf.find(b"\xff\xd8")  # JPEG start marker
         if 0 <= start < end:
             frames.append(buf[start : end + 2])
         buf = buf[end + 2 :]
@@ -22,7 +22,7 @@ def split_jpegs(buf: bytes) -> tuple[list[bytes], bytes]:
 
 
 async def _stop(proc: asyncio.subprocess.Process) -> None:
-    """Zatrzymuje ffmpeg i czeka na jego zakończenie."""
+    """Stop ffmpeg and wait for it to exit."""
     if proc.returncode is None:
         try:
             proc.kill()
@@ -32,7 +32,7 @@ async def _stop(proc: asyncio.subprocess.Process) -> None:
 
 
 async def pcm_chunks(url: str, ms: int = 80, input_args=RTSP_INPUT, retry: bool = True):
-    """PCM 16 kHz / 16 bit / mono w kawałkach po `ms` ms; po zerwaniu łączy ponownie."""
+    """Yield 16 kHz, 16-bit mono PCM in `ms`-millisecond chunks and retry by default."""
     size = pcm_chunk_size(ms)
     while True:
         proc = await asyncio.create_subprocess_exec(
@@ -45,7 +45,7 @@ async def pcm_chunks(url: str, ms: int = 80, input_args=RTSP_INPUT, retry: bool 
             while True:
                 yield await proc.stdout.readexactly(size)
         except asyncio.IncompleteReadError:
-            pass  # koniec strumienia
+            pass  # End of stream
         finally:
             await _stop(proc)
         if not retry:
@@ -54,7 +54,7 @@ async def pcm_chunks(url: str, ms: int = 80, input_args=RTSP_INPUT, retry: bool 
 
 
 async def jpeg_frames(url: str, every_s: float = 2.0, input_args=RTSP_INPUT, retry: bool = True):
-    """Klatki JPEG (najwyżej 1024 px szerokości) co `every_s` sekund."""
+    """Yield JPEG frames at most 1024 pixels wide every `every_s` seconds."""
     while True:
         proc = await asyncio.create_subprocess_exec(
             "ffmpeg", "-loglevel", "error", *input_args, "-i", url, "-an",

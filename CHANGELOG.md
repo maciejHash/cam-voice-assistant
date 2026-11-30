@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Shared environment and dotenv settings with validation and masked configuration output.
+- Package CLI with `probe`, `config`, and a global log level option.
+- Text and JSON logging with millisecond timestamps.
+- Python 3.12 pin, package version metadata, and opt-in live test support.
+
+### Changed
+
+- Translate probe messages and source and test comments to English.
+
 ## [0.1.0]
 
 ### Added

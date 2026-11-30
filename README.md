@@ -59,6 +59,22 @@ camera's microphone, looks at the video stream and answers through the camera's 
 
 See [docs/architecture.md](docs/architecture.md) for the data flow.
 
+## Configuration
+
+For a first-time setup, copy the template and inspect the effective configuration.
+
+```bash
+cp .env.example .env
+uv run python -m assistant config
+```
+
+The assistant reads `.env` from the working directory. Environment variables override file
+values, and the global `--log-level` option overrides `LOG_LEVEL`. The output masks the API key
+and URLs containing credentials.
+
+Run `uv run python -m assistant --help` for the available commands. Use
+`uv run python -m assistant probe URL --seconds 5` to capture a sample with an explicit stream URL.
+
 ## License
 
 MIT
