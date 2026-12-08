@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file.
 - Package CLI with `probe`, `config`, and a global log level option.
 - Text and JSON logging with millisecond timestamps.
 - Python 3.12 pin, package version metadata, and opt-in live test support.
+- Standard-library WAV and PCM helpers, a faded test tone, and a bounded audio ring buffer.
 
 ### Changed
 
