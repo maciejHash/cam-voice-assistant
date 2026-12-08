@@ -59,6 +59,9 @@ camera's microphone, looks at the video stream and answers through the camera's 
 
 See [docs/architecture.md](docs/architecture.md) for the data flow.
 
+For WAV streaming, test tones, and audio buffering in Python, see the
+[audio helpers](docs/architecture.md#audio-helpers).
+
 ## Configuration
 
 For a first-time setup, copy the template and inspect the effective configuration.
