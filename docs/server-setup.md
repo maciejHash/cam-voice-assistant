@@ -28,3 +28,8 @@ gh auth login
 gh repo clone <login>/cam-voice-assistant
 cd cam-voice-assistant && uv sync
 ```
+
+From the project directory, run `uv run python -m assistant config` to check the settings.
+Set `LOG_FORMAT=json` for one JSON record per log line on stderr. The
+`uv run python -m assistant --log-level DEBUG config` command shows the effective log level
+when it is overridden on the command line.

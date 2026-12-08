@@ -7,11 +7,11 @@ import pytest
 from assistant.camera_in import jpeg_frames, pcm_chunk_size, pcm_chunks, split_jpegs
 
 SOI, EOI = b"\xff\xd8", b"\xff\xd9"
-needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="brak ffmpeg")
+needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg is unavailable")
 
 
 def test_pcm_chunk_size_80ms():
-    assert pcm_chunk_size(80) == 2560  # 1280 próbek po 2 bajty
+    assert pcm_chunk_size(80) == 2560  # 1280 samples of 2 bytes each
 
 
 def test_split_jpegs_returns_frames_and_rest():
@@ -47,7 +47,7 @@ async def _collect(gen):
 @needs_ffmpeg
 def test_pcm_chunks_from_file(sample_video):
     chunks = asyncio.run(_collect(pcm_chunks(sample_video, input_args=(), retry=False)))
-    assert len(chunks) >= 30  # ok. 3 s w kawałkach po 80 ms
+    assert len(chunks) >= 30  # About 3 seconds in 80 ms chunks
     assert all(len(c) == 2560 for c in chunks)
 
 
